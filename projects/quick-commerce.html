@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten minutes to the door, a quick commerce app explained on AWS</title>
+<meta name="description" content="An interactive, voiced story that builds the AWS architecture of a 10 minute delivery app beat by beat, plus a small game that runs the same company live.">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../style.css">
+
+<link rel="canonical" href="https://rishavraj.info/projects/quick-commerce.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rishav Raj">
+<meta property="og:title" content="Ten minutes to the door, a quick commerce app explained on AWS | Rishav Raj">
+<meta property="og:description" content="An interactive, voiced story that builds the AWS architecture of a 10 minute delivery app beat by beat, plus a small game that runs the same company live.">
+<meta property="og:url" content="https://rishavraj.info/projects/quick-commerce.html">
+<meta property="og:image" content="https://rishavraj.info/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ten minutes to the door, a quick commerce app explained on AWS | Rishav Raj">
+<meta name="twitter:description" content="An interactive, voiced story that builds the AWS architecture of a 10 minute delivery app beat by beat, plus a small game that runs the same company live.">
+<meta name="twitter:image" content="https://rishavraj.info/og-image.png">
+</head>
+<body>
+
+<div class="wrap page">
+
+  <a class="back" href="../index.html">Rishav Raj</a>
+
+  <h1 class="title">Ten minutes to the door, a quick commerce app explained on AWS</h1>
+  <p class="standfirst">
+    Most system design material is a diagram and a wall of text. I wanted to teach it the
+    way you would sit next to someone and draw it: one order, and the architecture growing
+    around it as it moves.
+  </p>
+
+  <div class="rows small">
+    <div class="row"><div class="k">What</div><div class="v">Personal project, live at <a href="https://pforprompt.com/quick-commerce/">pforprompt.com/quick-commerce</a>. Free, no signup.</div></div>
+  </div>
+
+  <hr>
+
+  <h2>Worked on</h2>
+  <ul class="toc">
+    <li><a href="#story">The story page</a></li>
+    <li><a href="#guide">A guide who talks</a></li>
+    <li><a href="#game">Running the company live</a></li>
+    <li><a href="#design">The AWS design behind it</a></li>
+    <li><a href="#state">What is and is not built</a></li>
+  </ul>
+
+  <hr>
+
+  <h2 id="story">The story page</h2>
+  <p>
+    Nami orders a Diet Coke. A phone sits on the left and the architecture sits on the
+    right. Each beat adds the pieces that beat needs: the home feed, search, checkout, rider
+    dispatch, live tracking and an ad. You see what breaks if a piece is missing before you
+    see the piece.
+  </p>
+  <p>
+    It is plain HTML, CSS and JavaScript with no build step, served as static files. The
+    words and numbers live in one data file and the scroll logic turns position into a
+    beat, so changing a lesson does not mean touching the animation. The official AWS icons
+    are used unmodified.
+  </p>
+
+  <h2 id="guide">A guide who talks</h2>
+  <p>
+    Nami, the cloud architect, is an inline SVG character, so there is nothing to license.
+    She speaks every line. The audio is pre rendered with the Kokoro text to speech model, so
+    the page needs no speech service at runtime. A clip is named by a hash of its line, which
+    means a reworded line simply gets a new clip.
+  </p>
+  <p>
+    Her mouth is driven by the audio level, the words highlight as she says them, and a tour
+    mode scrolls the story for you while she talks. If you scroll by hand it pauses. Browsers
+    block sound before a tap, so the intro has a start button as the fallback.
+  </p>
+  <p>
+    Each lesson ends with a quiz. Questions are scenarios with four plausible options and a
+    reason that explains the tempting wrong answer. A wrong answer gets a second question on
+    the same idea, then a short note. At the end there is one sheet of notes with sources.
+  </p>
+
+  <h2 id="game">Running the company live</h2>
+  <p>
+    The second piece is a game called Pronto Ops. You are the architect of a quick commerce
+    company that is already live, so there is no start, pause or level. Services call each
+    other, traffic follows a daily wave that grows with events on top, and the load and the
+    failures cascade through the dependencies.
+  </p>
+  <p>
+    A cache cuts the database load, an auto scaler follows load with a start up delay, and a
+    slow ad service freezes the page unless you set a fallback. You can change the compute
+    or the database of any service while it runs and watch the cost and the health change.
+    Costs for EC2, Fargate, RDS, Aurora and DynamoDB come from the public AWS Price List
+    API, and the ones that are only estimates are labelled as estimates.
+  </p>
+  <p>
+    The simulation is a pure TypeScript module, which made it testable with a script before
+    any UI existed. A second company, a made up health insurer, runs on the same engine with
+    only its content swapped, which was the test that the engine was not secretly about
+    groceries.
+  </p>
+
+  <h2 id="design">The AWS design behind it</h2>
+  <p>
+    Underneath there is a real app: React 19 and Vite on the front, a Hono and Zod API on
+    SQLite behind a small repository layer, with 60 products, a cart, checkout that reserves
+    stock atomically and an order tracker. The same Hono app exports as a Lambda handler.
+  </p>
+  <p>
+    The deployment design is serverless first because the traffic is spiky: CloudFront and S3
+    for the app, API Gateway and Lambda for the API, DynamoDB with a single table designed
+    around known access patterns, DynamoDB Streams and EventBridge Pipes as a transactional
+    outbox, Step Functions Standard for the order lifecycle, SQS for pick tasks, and IoT Core
+    with a WebSocket for rider position. The write up lists the trade offs, such as why
+    DynamoDB over RDS and why OpenSearch is the expensive part.
+  </p>
+
+  <h2 id="state">What is and is not built</h2>
+  <p>
+    The story page and the game are built and the story is live. The shop app runs locally.
+    The AWS architecture is a design with a diagram and a write up, and it is not deployed,
+    and there is no infrastructure code yet. Adding that, and idempotency keys on order
+    creation, is the next step.
+  </p>
+
+  <hr>
+
+  <p class="small">
+    <a href="https://pforprompt.com/quick-commerce/">Open the story</a>.
+    Numbers on the page are rounded estimates, not any company's figures.
+  </p>
+
+  <footer>
+    <p><a href="mailto:rairishav221@gmail.com">rairishav221@gmail.com</a></p>
+    <p>Hyderabad, India</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

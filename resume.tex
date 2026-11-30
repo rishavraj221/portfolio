@@ -56,6 +56,7 @@
   \faMobile~+91-9798600997 \;$|$\;
   \faMapMarker~Hyderabad, India\\[2pt]
   \href{https://rishavraj.info}{\faGlobe~rishavraj.info} \;$|$\;
+  \href{https://pforprompt.com}{\faFlask~pforprompt.com} \;$|$\;
   \href{https://github.com/rishavraj221}{\faGithub~github.com/rishavraj221} \;$|$\;
   \href{https://www.linkedin.com/in/rishav-raj-2639341a5/}{\faLinkedin~linkedin.com/in/rishav-raj}
 \end{center}
@@ -84,6 +85,7 @@ I take problems end to end: system design, proof of concept, UI, backend, cloud 
   \item \textbf{Retrieval.} Started on top k chunks from an Azure AI index. Moved the curated side to OKF and gave a thinking model tools, so it opens what it wants and queries spreadsheets as real tables rather than chunking them. Fixed a whole class of aggregate and cross sheet questions.\more{https://rishavraj.info/projects/knowledge-assistant.html\#okf}
   \item \textbf{Model evaluation.} A framework that runs one setting for a window and scores it on user feedback, latency and cost, so a switch and a rollback are the same move. Now extending it so retrieval, ranking and where it runs are knobs too.\more{https://rishavraj.info/projects/knowledge-assistant.html\#evals}
   \item \textbf{Production.} Okta, OpenShift, PostgreSQL, model calls through the internal AICoE gateway. Token bucket at the gateway, prompt caching on the stable prefix to hold latency and cost down, and separate dashboards for the app and for ingestion.\more{https://rishavraj.info/projects/knowledge-assistant.html\#running}
+  \item \textbf{Termination tracker.} A second app, end to end again. A batch job pulls contract termination dates and details from client documents with an LLM, then a Flask API and React UI surface them per sales agent, personalised to the clients each one owns.
 \end{rItems}
 
 \vspace{3pt}
@@ -95,20 +97,22 @@ I take problems end to end: system design, proof of concept, UI, backend, cloud 
   \item \textbf{Tropicana chatbot.} \href{https://www.tropicanabrandsgroup.com/contactus/}{Customer facing}, GPT-4 and Elasticsearch, on AWS and the client's own servers. Cleared their security review, firewall rules and VPN setup first.
 \end{rItems}
 
-\vspace{3pt}
-
-% TODO Rishav: confirm your exact title, the city, and the month range.
-\role{Fastail}{Hyderabad}{\textbf{Software Engineer}\more{https://rishavraj.info/projects/fastail.html}}{2023 to 2024}
-\begin{rItems}
-  \item \textbf{Social commerce feed.} Reels from local brands with ordering in the feed. Delivery area picks the candidates before engagement ranks them, using GeoJSON polygons on a 2dsphere index cached per location cell.\more{https://rishavraj.info/projects/fastail.html\#feed}
-  \item \textbf{Payments and POS.} Razorpay webhooks as the source of truth rather than the browser callback, with ranked states so a late event cannot move an order backwards. Orders push into the restaurant's Petpooja POS keyed on our order id, so a retry cannot print twice.\more{https://rishavraj.info/projects/fastail.html\#payments}
-  \item Node on Lambda, MongoDB, Cloudinary. Two engineers, I led the system design and built most of the frontend.
-\end{rItems}
 
 % ══════════════════════════════════════════════════════════════════════════════
 %  PROJECTS
 % ══════════════════════════════════════════════════════════════════════════════
 \section{Projects}
+
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+  \color[HTML]{1C033C}\textbf{Ten minutes to the door}, quick commerce on AWS, explained and simulated &
+  \color[HTML]{4B28A4}\small{\href{https://pforprompt.com/quick-commerce/}{pforprompt.com/quick-commerce}}
+\end{tabularx}
+\begin{rItems}
+  \item \textbf{Interactive story.} A voiced walkthrough where one order builds the AWS architecture beat by beat, from feed and search to dispatch and live tracking. Static site, pre rendered Kokoro audio, a quiz at the end. Live and free.
+  \item \textbf{Pronto Ops.} A live company simulator in TypeScript and React Flow where load, failures and auto scaling lag cascade across services, and compute and database can be swapped while it runs, priced from the AWS Price List API.
+\end{rItems}
+
+\vspace{3pt}
 
 \begin{tabularx}{\linewidth}{@{}X r@{}}
   \color[HTML]{1C033C}\textbf{Kureita}, node based AI video studio &
@@ -118,6 +122,7 @@ I take problems end to end: system design, proof of concept, UI, backend, cloud 
   \item \textbf{Runner.} Wired nodes resolve in topological order. FastAPI on Lambda self invokes for a fresh time budget, since generation outlasts the API Gateway timeout.\more{https://rishavraj.info/projects/kureita.html\#runner}
   \item \textbf{Webhooks and billing.} Provider callbacks are ED25519 verified and idempotent, so a retry cannot double charge. 15k lines of Python.\more{https://rishavraj.info/projects/kureita.html\#webhooks}
 \end{rItems}
+
 
 % ══════════════════════════════════════════════════════════════════════════════
 %  SKILLS
