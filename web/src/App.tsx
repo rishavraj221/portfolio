@@ -25,6 +25,7 @@ export const routes: RouteRecord[] = [
       // React hydration error. Same reasoning applies to
       // "system-design/index.html" below.
       { path: "index.html", lazy: () => import("./pages/Home") },
+      { path: "projects/quick-commerce.html", lazy: () => import("./pages/projects/QuickCommerce") },
       { path: "projects/knowledge-assistant.html", lazy: () => import("./pages/projects/KnowledgeAssistant") },
       { path: "projects/rbac.html", lazy: () => import("./pages/projects/Rbac") },
       { path: "projects/fastail.html", lazy: () => import("./pages/projects/Fastail") },
