@@ -56,7 +56,7 @@
   \faMobile~+91-9798600997 \;$|$\;
   \faMapMarker~Hyderabad, India\\[2pt]
   \href{https://rishavraj.info}{\faGlobe~rishavraj.info} \;$|$\;
-  \href{https://pforprompt.com}{\faFlask~pforprompt.com (system design stories)} \;$|$\;
+  \href{https://pforprompt.com}{\faFlask~pforprompt.com} \;$|$\;
   \href{https://github.com/rishavraj221}{\faGithub~github.com/rishavraj221} \;$|$\;
   \href{https://www.linkedin.com/in/rishav-raj-2639341a5/}{\faLinkedin~linkedin.com/in/rishav-raj}
 \end{center}
@@ -65,7 +65,7 @@
 
 \section{Summary}
 \color[HTML]{1C033C}\small
-I take problems end to end: system design, proof of concept, UI, backend, cloud setup. Recent work is mostly making a language model answer real questions from a company's own documents and show where the answer came from.
+\textbf{AI and full stack engineer} with nearly 3.5 years building \textbf{production LLM applications} end to end: React UI, Flask backends, RAG and agentic retrieval, and AWS architecture. Currently working on an enterprise AI chatbot designed for 15K users, with retrieval over 27K internal company documents.
 
 \section{Education}
 \color[HTML]{1C033C}\small
@@ -78,25 +78,27 @@ I take problems end to end: system design, proof of concept, UI, backend, cloud 
 % ══════════════════════════════════════════════════════════════════════════════
 \section{Experience}
 
-\role{Evernorth Health Services}{(Cigna Group), Hyderabad}{\textbf{Software Engineer, AI and Cloud}\more{https://rishavraj.info/projects/knowledge-assistant.html}}{Mar 2025 to Present}
+\role{Evernorth Health Services}{(Cigna Group), Hyderabad}{\textbf{Software Engineer Analyst}\more{https://rishavraj.info/projects/knowledge-assistant.html}}{Mar 2025 to Present}
 \begin{rItems}
-  \item \textbf{The app.} A chat app that answers product questions for sales agents, sourced from our Salesforce knowledge base. Built from scratch with the team. I did the system design, the UI and the backend services.
-  \item \textbf{Ingestion.} A Playwright crawler signs in with its own role and walks seed articles to sub links at depth k. A parser per attachment type for xlsx, docx, pdf and pptx, then a small model normalises everything to markdown. Cron re crawls nightly, a content hash decides what is re parsed, and product experts curate it all from their own UI.\more{https://rishavraj.info/projects/knowledge-assistant.html\#ingestion}
-  \item \textbf{Retrieval.} Started on top k chunks from an Azure AI index. Moved the curated side to OKF and gave a thinking model tools, so it opens what it wants and queries spreadsheets as real tables rather than chunking them. Fixed a whole class of aggregate and cross sheet questions.\more{https://rishavraj.info/projects/knowledge-assistant.html\#okf}
-  \item \textbf{Model evaluation.} A framework that runs one setting for a window and scores it on user feedback, latency and cost, so a switch and a rollback are the same move. Now extending it so retrieval, ranking and where it runs are knobs too.\more{https://rishavraj.info/projects/knowledge-assistant.html\#evals}
-  \item \textbf{Production.} Okta, OpenShift, PostgreSQL, model calls through the internal AICoE gateway. Token bucket at the gateway, prompt caching on the stable prefix to hold latency and cost down, and separate dashboards for the app and for ingestion.\more{https://rishavraj.info/projects/knowledge-assistant.html\#running}
-  \item \textbf{Termination tracker.} A second app, end to end again. A batch job pulls contract termination dates and details from client documents with an LLM, then a Flask API and React UI surface them per sales agent, personalised to the clients each one owns.
+  \item \textbf{Full stack.} Built the \textbf{React SPA} end to end: chat with history, answer steps streamed live over \textbf{SSE}, \textbf{Okta} single sign-on, and an admin side with usage analytics, an ingestion tracker with seed article management, and a \textbf{React Flow} tree of each product's articles.\more{https://rishavraj.info/projects/knowledge-assistant.html\#app}
+  \item \textbf{Backend and cloud.} Wrote the services in \textbf{Python Flask} and architected them on AWS across \textbf{dev, release and prod}, designed for about \textbf{42K queries a day}.
+  \item \textbf{Ingestion.} Designed incremental ingestion: a daily ECS Fargate crawl of seed articles to depth 3, with versions and content hashes in RDS, changes queued through SQS, and old chunks removed once the new version is indexed. \textbf{27K documents} (250K chunks) refreshed in \textbf{45 minutes} at p50.\more{https://rishavraj.info/projects/knowledge-assistant.html\#ingestion}
+  \item \textbf{Retrieval.} Integrated another team's service that turns PDF, Word, Excel and PowerPoint into markdown, then chunked, embedded and indexed it in Azure AI Search for BM25 and semantic search.\more{https://rishavraj.info/projects/knowledge-assistant.html\#documents}
+  \item \textbf{Agentic answering.} Built the flow where GPT-4o-mini screens for guardrails, injection and scope, rates complexity and sets the effort for GPT-5.6. GPT-5.6 runs retrieval sub agents and, when needed, writes code to calculate over the source files. \textbf{Recall@10 of 95\%} and \textbf{90\% answer accuracy} on a curated golden set.\more{https://rishavraj.info/projects/knowledge-assistant.html\#answering}
+  \item \textbf{Monitoring.} Latency, tokens, cost and failures tracked per request in the admin analytics. \textbf{82\%} of rated answers are positive, though only 12\% get rated. A simple question costs about \$0.009 and a complex one up to \$0.25.\more{https://rishavraj.info/projects/knowledge-assistant.html\#monitoring}
+  \item \textbf{Evaluation and safety.} \textbf{501 unit tests} and \textbf{78 live scenarios} across end to end, adversarial, safety, bias, consistency and load. \textbf{0 of 3} prompt injections succeeded and 27 demographic variants changed no figures.\more{https://rishavraj.info/projects/knowledge-assistant.html\#testing}
 \end{rItems}
 
 \vspace{3pt}
 
-\role{Flexday AI}{Hyderabad}{\textbf{Software Developer, AI and Cloud}\more{https://rishavraj.info/projects/rbac.html}}{Feb 2024 to Feb 2025}
+\role{Flexday AI}{Hyderabad}{\textbf{Software Developer}\more{https://rishavraj.info/projects/ask.html}}{Feb 2024 to Feb 2025}
 \begin{rItems}
-  \item \textbf{RBAC service.} Multi tenant, Node and Express on MongoDB, owning users, roles and machine identities. Clients sat on AWS, Azure and their own hardware, so cloud IAM could not cover them.\more{https://rishavraj.info/projects/rbac.html\#why}
-  \item \textbf{Hybrid checks.} Coarse permissions in the JWT validate locally, resource level checks hit a central endpoint. A per tenant policy version lands a role change on the next request rather than at expiry.\more{https://rishavraj.info/projects/rbac.html\#check}
-  \item \textbf{Tropicana chatbot.} \href{https://www.tropicanabrandsgroup.com/contactus/}{Customer facing}, GPT-4 and Elasticsearch, on AWS and the client's own servers. Cleared their security review, firewall rules and VPN setup first.
+  \item \textbf{Ask (app name)} Built the \textbf{React SPA} for Ask, an enterprise chatbot that answers from a team's own documents, with Material UI and shadcn/ui themed to Flexday. Used by several \textbf{JLL} teams, including the HR team, whose app had about \textbf{30K users}. Built the chat and an admin page to upload and delete company files and connect a database.\more{https://rishavraj.info/projects/ask.html\#ui}
+  \item Built the agentic RAG flow before reasoning models existed: guardrail and scope checks, a query rewrite, \textbf{Elasticsearch} vector search on ada-002 embeddings, \textbf{ColBERT} re-ranking, and GPT-4o answering from the top 5.\more{https://rishavraj.info/projects/ask.html\#answers}
+  \item \textbf{RBAC service.} Multi tenant, Node and Express on MongoDB. Modelled on \textbf{AWS IAM} with policies, roles, groups and permissions down to the page and document, so one department never sees another's files. Built in house because clients ran on AWS, Azure, GCP and their own hardware.\more{https://rishavraj.info/projects/rbac.html\#why}
+  \item \textbf{Hybrid checks.} Coarse permissions in the JWT validate locally, resource level checks hit a central endpoint, and a per tenant policy version lands a role change on the next request.\more{https://rishavraj.info/projects/rbac.html\#check}
+  \item \textbf{Deployment.} Developed and shipped Ask into each client's environment, where data stays on their network. The \href{https://www.tropicanabrandsgroup.com/contactus/}{Tropicana chatbot} followed the same path, through its security review, firewall rules and VPN setup.\more{https://rishavraj.info/projects/ask.html\#deploy}
 \end{rItems}
-
 
 % ══════════════════════════════════════════════════════════════════════════════
 %  PROJECTS
@@ -107,9 +109,13 @@ I take problems end to end: system design, proof of concept, UI, backend, cloud 
   \color[HTML]{1C033C}\textbf{Ten minutes to the door}, quick commerce on AWS, explained and simulated &
   \color[HTML]{4B28A4}\small{\href{https://pforprompt.com/quick-commerce/}{pforprompt.com/quick-commerce}}
 \end{tabularx}
+{\small\itshape A scroll driven, voiced and animated walkthrough of a quick commerce architecture, in plain JavaScript with no framework.}
 \begin{rItems}
-  \item \textbf{Interactive story.} A voiced walkthrough where one order builds the AWS architecture beat by beat, from feed and search to dispatch and live tracking. Static site, pre rendered Kokoro audio, a quiz at the end.
-  \item \textbf{Pronto Ops.} A live company simulator in TypeScript and React Flow where load, failures and auto scaling lag cascade across services, and compute and database can be swapped while it runs, priced from the AWS Price List API.
+  \item \textbf{Scroll engine.} Scroll position maps to story beats. Each beat animates a phone screen and grows the AWS diagram, and an SVG camera pans and zooms to the nodes being explained. On mobile, focus switches between the phone and the diagram depending on what is being said.
+  \item \textbf{Voice and lip sync.} The guide is an inline SVG character whose mouth is driven by the audio level, with blinking and poses while she speaks. Voice is pre rendered Kokoro speech, keyed by a hash of each line so a reworded line gets a new clip, with word by word highlighting and a start button for browsers that block autoplay.
+  \item \textbf{Tour mode.} Scrolls the story while she speaks, pauses when the user scrolls by hand, with a speed control.
+  \item \textbf{Pronto Ops.} A simulator of a live delivery company in \textbf{TypeScript and React Flow}. Services call each other, so load and failures cascade and auto scaling lags behind traffic. Compute and database can be swapped while it runs, priced from the AWS Price List API.
+  \item \textbf{Reference app and design.} A working shop in React 19 and Hono where checkout reserves stock atomically, and a serverless AWS design (DynamoDB single table, outbox through Streams and EventBridge, Step Functions for orders). The design is not deployed.
 \end{rItems}
 
 \vspace{3pt}
@@ -118,21 +124,25 @@ I take problems end to end: system design, proof of concept, UI, backend, cloud 
   \color[HTML]{1C033C}\textbf{Kureita}, node based AI video studio &
   \color[HTML]{4B28A4}\small{\href{https://kureita.com}{kureita.com}}\more{https://rishavraj.info/projects/kureita.html}
 \end{tabularx}
+{\small\itshape Making an AI video usually means chaining four or five services by hand. Kureita puts the whole chain on one canvas.}
 \begin{rItems}
-  \item \textbf{Runner.} Wired nodes resolve in topological order. FastAPI on Lambda self invokes for a fresh time budget, since generation outlasts the API Gateway timeout.\more{https://rishavraj.info/projects/kureita.html\#runner}
-  \item \textbf{Webhooks and billing.} Provider callbacks are ED25519 verified and idempotent, so a retry cannot double charge. 15k lines of Python.\more{https://rishavraj.info/projects/kureita.html\#webhooks}
+  \item \textbf{Canvas and runner.} Image, video, voice and editor nodes wired in \textbf{Next.js and React Flow}. The connections decide the order, so a topological runner needs no separate plan.\more{https://rishavraj.info/projects/kureita.html\#runner}
+  \item \textbf{Long jobs on Lambda.} Video generation outlasts the API Gateway timeout, so a request returns a run id and the function invokes itself for a fresh 15 minute budget, writing progress to MongoDB for the UI to poll.
+  \item \textbf{Webhooks and billing.} fal calls a public endpoint when a generation finishes, so each callback is checked against fal's published keys with an \textbf{ED25519} signature and a bad one is rejected with a 401. Callbacks are also idempotent, so a retry cannot double charge. Runs draw down a USD balance and return a 402 before any provider is called.\more{https://rishavraj.info/projects/kureita.html\#webhooks}
+  \item \textbf{Assets and models.} Results are re-uploaded to our own S3 and re-signed on read so links never expire. Each node ranks the available models by the inputs wired into it.
 \end{rItems}
-
 
 % ══════════════════════════════════════════════════════════════════════════════
 %  SKILLS
 % ══════════════════════════════════════════════════════════════════════════════
 \section{Skills}
 \color[HTML]{1C033C}\small
-\textbf{Search and AI:} RAG pipelines end to end, crawling and parsing a corpus, chunking, hybrid search, re ranking, evals and LLM as judge, guardrails, Azure AI Search, Weaviate, OpenAI, Claude, Gemini\\
-\textbf{Backend:} Python, FastAPI, Node.js, Express, TypeScript, MongoDB, PostgreSQL, Redis, Elasticsearch\\
-\textbf{Infrastructure:} AWS (Lambda, ECS Fargate, EC2, S3, API Gateway, SQS, ElastiCache, CloudFront, Secrets Manager), OpenShift, Terraform, Docker, SAM, GitHub Actions, Auth0, Okta\\
-\textbf{System design:} rate limiting (token bucket, sliding window), caching and invalidation, idempotency, queues for load levelling, sharding and replication, consistency trade offs, multi tenant isolation, RED metrics
+\textbf{Full stack:} React, Next.js, TypeScript, Material UI, shadcn/ui, React Flow, SSE streaming, Python, Flask, FastAPI, Node.js, Express, MongoDB, PostgreSQL, Redis, Elasticsearch\\
+\textbf{System design:} rate limiting (token bucket, sliding window), caching and invalidation, idempotency, queues for load levelling, sharding and replication, consistency trade offs, multi tenant isolation, role based access control, RED metrics\\
+\textbf{Cloud architecture:} AWS (Lambda, ECS Fargate, EC2, S3, RDS, DynamoDB, API Gateway, SQS, EventBridge, Step Functions, ElastiCache, CloudFront, Secrets Manager), serverless and multi environment (dev, release, prod) design, client side and on premise deployments, Okta and Auth0, Terraform, Docker, SAM, GitHub Actions, OpenShift\\
+\textbf{Applied AI:} RAG pipelines end to end, agentic orchestration, crawling and parsing a corpus, chunking, hybrid search, re ranking, evals and LLM as judge, guardrails, Azure AI Search, OpenAI, Claude\\
+\textbf{Further study:} Completed the Machine Learning Specialization. Writing models from scratch on Kaggle (linear and ridge regression with gradient descent, Titanic), now working through PyTorch, transformers and how LLMs are trained\\
+\textbf{Certificates:} \href{https://www.coursera.org/account/accomplishments/professional-cert/V1UQYXUZJSWV}{AWS Cloud Solutions Architect Professional Certificate} (AWS on Coursera, Oct 2026). \href{https://www.coursera.org/account/accomplishments/specialization/L1EH1GAY11K1}{Machine Learning Specialization} (Andrew Ng, Stanford Online and DeepLearning.AI, Sep 2026)
 
 % ══════════════════════════════════════════════════════════════════════════════
 %  PERSONAL
