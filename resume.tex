@@ -9,6 +9,7 @@
 
 \usepackage{tabularx}
 \usepackage{enumitem}
+\usepackage{needspace}
 \newcolumntype{C}{>{\centering\arraybackslash}X}
 
 \usepackage{titlesec}
@@ -22,8 +23,8 @@
     pdfauthor={Rishav Raj},
 }
 
-\titleformat{\section}{\normalsize\scshape\raggedright}{}{0em}{}[\vspace{-4pt}\titlerule]
-\titlespacing{\section}{0pt}{5pt}{3pt}
+\titleformat{\section}{\normalsize\scshape\raggedright}{}{0em}{}[\vspace{-2pt}\titlerule]
+\titlespacing{\section}{0pt}{9pt}{5pt}
 
 \newenvironment{rItems}{
   \begin{itemize}[nosep, after=\strut, leftmargin=1.2em, itemsep=2pt, topsep=2pt]
@@ -33,14 +34,14 @@
 
 % \role{Company}{Location}{Title}{Dates}
 \newcommand{\role}[4]{%
-  \begin{tabularx}{\linewidth}{@{}X r@{}}
-    \color[HTML]{1C033C}\textbf{#1} {\small #2} & \color[HTML]{371e77}\small{#4}\\[1pt]
-    \color[HTML]{371e77}\textit{#3} &
+  \begin{tabularx}{\linewidth}{@{}>{\setlength{\parskip}{0pt}}X r@{}}
+    \leavevmode\color[HTML]{1C033C}\textbf{#1} {\small #2} & \color[HTML]{371e77}\small{#4}\\[1pt]
+    \leavevmode\color[HTML]{371e77}\textit{#3} &
   \end{tabularx}%
 }
 
 % "read more" link with an open-in-new-tab icon
-\newcommand{\more}[1]{\,\href{#1}{\footnotesize read more\,\faExternalLinkAlt}}
+\newcommand{\more}[1]{\,\mbox{\href{#1}{\footnotesize read more\,\raisebox{0.15ex}{\scriptsize$\nearrow$}}}}
 
 \begin{document}
 \pagestyle{empty}
@@ -69,7 +70,7 @@
 
 \section{Education}
 \color[HTML]{1C033C}\small
-\begin{tabularx}{\linewidth}{@{}X r@{}}
+\begin{tabularx}{\linewidth}{@{}>{\setlength{\parskip}{0pt}}X r@{}}
   \textbf{B.Tech}, Indian Institute of Technology Madras & \color[HTML]{371e77}\small{2019 to 2023}
 \end{tabularx}
 
@@ -93,8 +94,8 @@
 
 \role{Flexday AI}{Hyderabad}{\textbf{Software Developer}\more{https://rishavraj.info/projects/ask.html}}{Feb 2024 to Feb 2025}
 \begin{rItems}
-  \item \textbf{Ask (app name)} Built the \textbf{React SPA} for Ask, an enterprise chatbot that answers from a team's own documents, with Material UI and shadcn/ui themed to Flexday. Used by several \textbf{JLL} teams, including the HR team, whose app had about \textbf{30K users}. Built the chat and an admin page to upload and delete company files and connect a database.\more{https://rishavraj.info/projects/ask.html\#ui}
-  \item Built the agentic RAG flow before reasoning models existed: guardrail and scope checks, a query rewrite, \textbf{Elasticsearch} vector search on ada-002 embeddings, \textbf{ColBERT} re-ranking, and GPT-4o answering from the top 5.\more{https://rishavraj.info/projects/ask.html\#answers}
+  \item \textbf{Ask, the UI.} Built the \textbf{React SPA} for Ask, an enterprise chatbot that answers from a team's own documents, with Material UI and shadcn/ui themed to Flexday. Used by several \textbf{JLL} teams, including the HR team, whose app had about \textbf{30K users}. Built the chat and an admin page to upload and delete company files and connect a database.\more{https://rishavraj.info/projects/ask.html\#ui}
+  \item \textbf{Ask, the answers.} Built the agentic RAG flow before reasoning models existed: guardrail and scope checks, a query rewrite, \textbf{Elasticsearch} vector search on ada-002 embeddings, \textbf{ColBERT} re-ranking, and GPT-4o answering from the top 5.\more{https://rishavraj.info/projects/ask.html\#answers}
   \item \textbf{RBAC service.} Multi tenant, Node and Express on MongoDB. Modelled on \textbf{AWS IAM} with policies, roles, groups and permissions down to the page and document, so one department never sees another's files. Built in house because clients ran on AWS, Azure, GCP and their own hardware.\more{https://rishavraj.info/projects/rbac.html\#why}
   \item \textbf{Hybrid checks.} Coarse permissions in the JWT validate locally, resource level checks hit a central endpoint, and a per tenant policy version lands a role change on the next request.\more{https://rishavraj.info/projects/rbac.html\#check}
   \item \textbf{Deployment.} Developed and shipped Ask into each client's environment, where data stays on their network. The \href{https://www.tropicanabrandsgroup.com/contactus/}{Tropicana chatbot} followed the same path, through its security review, firewall rules and VPN setup.\more{https://rishavraj.info/projects/ask.html\#deploy}
@@ -105,8 +106,8 @@
 % ══════════════════════════════════════════════════════════════════════════════
 \section{Projects}
 
-\begin{tabularx}{\linewidth}{@{}X r@{}}
-  \color[HTML]{1C033C}\textbf{Ten minutes to the door}, quick commerce on AWS, explained and simulated &
+\begin{tabularx}{\linewidth}{@{}>{\setlength{\parskip}{0pt}}X r@{}}
+  \leavevmode\color[HTML]{1C033C}\textbf{Ten minutes to the door}, quick commerce on AWS, explained and simulated &
   \color[HTML]{4B28A4}\small{\href{https://pforprompt.com/quick-commerce/}{pforprompt.com/quick-commerce}}
 \end{tabularx}
 {\small\itshape A scroll driven, voiced and animated walkthrough of a quick commerce architecture, in plain JavaScript with no framework.}
@@ -120,8 +121,9 @@
 
 \vspace{3pt}
 
-\begin{tabularx}{\linewidth}{@{}X r@{}}
-  \color[HTML]{1C033C}\textbf{Kureita}, node based AI video studio &
+\Needspace{9\baselineskip}
+\begin{tabularx}{\linewidth}{@{}>{\setlength{\parskip}{0pt}}X r@{}}
+  \leavevmode\color[HTML]{1C033C}\textbf{Kureita}, node based AI video studio &
   \color[HTML]{4B28A4}\small{\href{https://kureita.com}{kureita.com}}\more{https://rishavraj.info/projects/kureita.html}
 \end{tabularx}
 {\small\itshape Making an AI video usually means chaining four or five services by hand. Kureita puts the whole chain on one canvas.}
