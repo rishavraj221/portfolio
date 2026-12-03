@@ -40,8 +40,8 @@
   \end{tabularx}%
 }
 
-% "read more" link with an open-in-new-tab icon
-\newcommand{\more}[1]{\,\mbox{\href{#1}{\footnotesize read more\,\raisebox{0.15ex}{\scriptsize$\nearrow$}}}}
+% "read more" link
+\newcommand{\more}[1]{\,\mbox{\href{#1}{\footnotesize read more}}}
 
 \begin{document}
 \pagestyle{empty}
@@ -83,8 +83,7 @@
 \begin{rItems}
   \item \textbf{Full stack.} Built the \textbf{React SPA} end to end: chat with history, answer steps streamed live over \textbf{SSE}, \textbf{Okta} single sign-on, and an admin side with usage analytics, an ingestion tracker with seed article management, and a \textbf{React Flow} tree of each product's articles.\more{https://rishavraj.info/projects/knowledge-assistant.html\#app}
   \item \textbf{Backend and cloud.} Wrote the services in \textbf{Python Flask} and architected them on AWS across \textbf{dev, release and prod}, designed for about \textbf{42K queries a day}.
-  \item \textbf{Ingestion.} Designed incremental ingestion: a daily ECS Fargate crawl of seed articles to depth 3, with versions and content hashes in RDS, changes queued through SQS, and old chunks removed once the new version is indexed. \textbf{27K documents} (250K chunks) refreshed in \textbf{45 minutes} at p50.\more{https://rishavraj.info/projects/knowledge-assistant.html\#ingestion}
-  \item \textbf{Retrieval.} Integrated another team's service that turns PDF, Word, Excel and PowerPoint into markdown, then chunked, embedded and indexed it in Azure AI Search for BM25 and semantic search.\more{https://rishavraj.info/projects/knowledge-assistant.html\#documents}
+  \item \textbf{Ingestion.} Designed incremental ingestion: a daily ECS Fargate crawl of seed articles to depth 3, with versions and content hashes in RDS, changes queued through SQS, and old chunks removed once the new version is indexed. \textbf{27K documents} (250K chunks) refreshed in \textbf{45 minutes} at p50. Integrated another team's service that turns PDF, Word, Excel and PowerPoint into markdown, then chunked, embedded and indexed it in Azure AI Search for BM25 and semantic search.\more{https://rishavraj.info/projects/knowledge-assistant.html\#ingestion}
   \item \textbf{Agentic answering.} Built the flow where GPT-4o-mini screens for guardrails, injection and scope, rates complexity and sets the effort for GPT-5.6. GPT-5.6 runs retrieval sub agents and, when needed, writes code to calculate over the source files. \textbf{Recall@10 of 95\%} and \textbf{90\% answer accuracy} on a curated golden set.\more{https://rishavraj.info/projects/knowledge-assistant.html\#answering}
   \item \textbf{Monitoring.} Latency, tokens, cost and failures tracked per request in the admin analytics. \textbf{82\%} of rated answers are positive, though only 12\% get rated. A simple question costs about \$0.009 and a complex one up to \$0.25.\more{https://rishavraj.info/projects/knowledge-assistant.html\#monitoring}
   \item \textbf{Evaluation and safety.} \textbf{501 unit tests} and \textbf{78 live scenarios} across end to end, adversarial, safety, bias, consistency and load. \textbf{0 of 3} prompt injections succeeded and 27 demographic variants changed no figures.\more{https://rishavraj.info/projects/knowledge-assistant.html\#testing}
